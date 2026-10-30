@@ -1,0 +1,239 @@
+---
+title: Received Files
+---
+import receivedFilePromptImg from '../../../assets/codeless-recorder/received_file_prompt.png';
+import receivedFileProgressImg from '../../../assets/codeless-recorder/received_file_progress.png';
+import receivedFileStepImg from '../../../assets/codeless-recorder/received_file_step.png';
+import receivedFileMissingImg from '../../../assets/codeless-recorder/received_file_missing.png';
+import receivedFileChecksImg from '../../../assets/codeless-recorder/received_file_checks.png';
+import playerUnexpectedFileImg from '../../../assets/session-player/player_unexpected_file.png';
+
+<img src={receivedFilePromptImg.src} alt="Accept this file into the scenario? card in the recorder" />
+
+When the page sends a file, for example after a click on a **Download** link, the recorder asks whether to add it to the scenario. An accepted file is recorded as a **File Received** step, and every run then checks that the file arrives and, optionally, that its size or content still matches.
+
+## Accepting or declining a file
+
+When the page sends a file, the recorder stops and a card covers the live screen: **Accept this file into the scenario?** The card shows the file name, the site it comes from, and the size when it is known. The recorder status changes to **File incoming**: "The page is sending &lt;file&gt;. Accept or decline it to continue."
+
+Click the book icon in the corner of the card to open this documentation page.
+
+1. Check the file name and source.
+2. Choose **Accept file** to add the file to the scenario, or **Decline file** to skip it.
+
+If the page sends several files at once, the card asks **Accept N files into the scenario?** Each file has its own row with **Accept** and **Decline**. Use **Accept all** or **Decline all** in the footer to answer for every file at once. The status shows **Files incoming**.
+
+Each file keeps its row until every file of the batch is settled. A settled row shows how it ended: **Received**, **Declined** or **Not received**. Accepted files become steps in the order the page sent them.
+
+While the question is open, recording is blocked. The recorder ignores clicks, typing and tools until you answer.
+
+If you do not answer within 60 seconds, the file is declined automatically. A **File declined** dialog says "&lt;file&gt; was declined automatically because it was not answered in time." For several files, a **Files declined** dialog lists their names.
+
+A declined file is not added to the scenario and no step is recorded.
+
+:::caution
+The step that made the page send the file, for example the click on **Download**, stays in the scenario. A run then receives the file again, finds no step for it, and fails with [Unexpected file](#unexpected-files). To avoid this, delete the step that starts the transfer, or accept the file.
+:::
+
+## While the file is received
+
+After you choose **Accept file**, the card says **Receiving file** and shows how much of the file has arrived. When the size is not known, a segment slides along the bar and the card shows how much has arrived so far, for example "28.2 MB", instead of a percentage. The recorder status changes to **Receiving file** (**Receiving files** for several), and recorder actions stay blocked until the transfer finishes.
+
+  <img src={receivedFileProgressImg.src} alt="File transfer progress in the recorder" />
+
+To stop the transfer:
+
+1. Choose **Cancel transfer**.
+2. The **Cancel transfer?** dialog says "The transfer of &lt;file&gt; stops and the file will not be added to the scenario." Choose **Cancel transfer** to stop, or **Keep receiving** to continue.
+
+With several files, each row being received has its own **Cancel** button.
+
+A cancelled file is not added to the scenario. As with a declined file, a run fails with [Unexpected file](#unexpected-files) unless you delete the step that starts the transfer.
+
+A transfer can also end without a step:
+
+- **File not received**: "The browser stopped the transfer of &lt;file&gt;." or "The transfer of &lt;file&gt; ended because the session was reset."
+- **File transfer timed out**: no data arrived for 60 seconds, or the transfer took longer than 10 minutes.
+
+## The File Received step
+
+When the whole file has arrived, the card says **Adding file to the scenario** and the file row and status show **Adding step** (**Adding steps** for several files). The recorder now fingerprints and stores the file with SHA-256. For large files this takes some time. Recording stays blocked until the step appears. This is expected.
+
+A **File Received** event then appears on the [Session Timeline](/codeless-recorder/session-timeline). Its detail is the file name.
+
+If the recorder confirms that the file arrived but never adds a step, a **File not recorded** dialog appears: "&lt;file&gt; was received, but the recorder did not add a step for it."
+
+   <img src={receivedFileStepImg.src} alt="File Received step and its details in the recorder" />
+
+Select the step on the timeline to open [Event Preview](/codeless-recorder/event-preview). The panel shows:
+
+- **File name**: the name of the received file.
+- **Source URL**: the address the file came from.
+- **File size**: the size of the received file.
+- **SHA-256**: the fingerprint of the received file's content, or *Not measured*.
+- **Expected size**: the size a run must match, or *Not checked* without a size check.
+- **Expected content (SHA-256)**: the fingerprint a run must match, or *Not checked* without a content check.
+
+## Downloading a received file
+
+You can save the file a step received to your computer, for example to inspect its content.
+
+1. Select the **File Received** step on the timeline.
+2. In the **Received file** section, choose **Download file**.
+
+The recorder first checks whether the current session still has the file and shows "Checking whether this session has the file…".
+
+If the session no longer has the file, for example after you edited the scenario, choose **Replay session to this step** or **Regenerate timeline** to receive it again. Then choose **Download file**. See [Replay and Regenerate](/codeless-recorder/replay-and-regenerate).
+
+   <img src={receivedFileMissingImg.src} alt="Received file section when the session does not have the file" />
+
+You cannot download files while the recorder is busy, for example during a replay or another transfer: "Files cannot be downloaded while the recorder is busy." One file downloads at a time.
+
+You can download files up to **100 MB**. A larger file still works in the scenario and its checks, but **Download file** fails with **File too large to fetch through the recorder**.
+
+A step without a file name cannot be downloaded: "The session did not report a file name for this step, so it cannot be downloaded."
+
+If the session does not answer, a **File not downloaded** dialog says "&lt;file&gt; could not be downloaded. The session did not respond. Try again."
+
+## File checks
+
+File checks set what a run verifies about the file. The **File checks** section of the panel asks "What should match when this scenario runs?" Choose one:
+
+- **Arrival only**: check that the file arrives. This is the default.
+- **File size**: the file must have the size set in **Expected size (Bytes)**. Enter a whole number of bytes; `0` means an empty file (the hint says *Empty file*). The hint below the field shows the size in a readable form and whether the value **Matches the received file** or **Differs from the received file**.
+- **File content**: the file content must match **Expected content (SHA-256)**, a value of 64 hexadecimal characters. Upper and lower case both work. A content check does not also check the size.
+
+By default, the expected values come from the file received while recording. If the recorder did not measure the file, the hint says "Not measured. Enter the expected …" and you enter the value yourself.
+
+If a value is not valid, the field shows "Enter a whole number of bytes." or "Enter 64 hexadecimal characters." If you clear the field, it shows "Enter a size, or choose Arrival only." or "Enter the SHA-256, or choose Arrival only."
+
+Which check to choose:
+
+- **File content** for files that must be identical byte for byte.
+- **File size** for files that change slightly each time.
+- **Arrival only** for generated files, such as reports with timestamps.
+
+   <img src={receivedFileChecksImg.src} alt="File checks section of a File Received step" style="max-width: 250px;" />
+
+
+To set a check:
+
+1. Select the **File Received** step on the timeline.
+2. In **File checks**, choose **File size** or **File content**.
+3. Enter the expected value.
+4. Choose **Save checks**. The button is available only when the value is valid and differs from the saved check.
+
+If the session rejects the value, its message appears above **Save checks**. If the session does not answer, it says "The session did not respond. Try again."
+
+A step with a size or content check shows a check badge on its timeline card.
+
+If you leave the panel with unsaved changes, the recorder asks first and lists the file checks among the changes.
+
+## Received files in the Session Player
+
+In the [Session Player](/session-player/overview), the **File Received** step shows a badge with its checks, for example:
+
+- "File checks: file size must be 5.00 MB (5,242,880 Bytes)"
+- "File checks: file content must match the expected SHA-256"
+
+### Unexpected files
+
+If the page sends a file that no step of the scenario expects, the run fails. This is checked on a full run: a test run, **Regenerate timeline**, and a replay to the last step.
+
+- In the recorder, a **File error** dialog says "Unexpected file: &lt;file&gt;".
+- In the [Session Player](/session-player/overview), the error message says "Unexpected file: &lt;file&gt; (arrived at step &lt;n&gt;)".
+
+In [Side-by-side Compare](/session-player/side-by-side-compare), the error session has an extra **Unexpected File** event. Its detail is the file name, or "&lt;file&gt; and N more" for several files.
+
+The event's card is titled **Unexpected file** (**N unexpected files** for several) and says "The page sent a file that no step of this scenario expects, so the run failed." Its table lists each **File** with the size **Received** and a button that copies the file's URL.
+
+On the origin side, that position shows **Not in the scenario**.
+
+   <img src={playerUnexpectedFileImg.src} alt="Unexpected File event in Side-by-side Compare" />
+
+
+To fix it, do one of these:
+
+- Re-record that part of the scenario and accept the file.
+- Delete the step that makes the page send the file.
+- If the file should not be sent, have the application fixed so it stops sending it.
+
+## Best used for
+
+- Checking that a report, invoice or export still arrives
+- Confirming that a received file has not become empty or truncated (**File size**)
+- Detecting any change to a file that must stay identical, such as a published document (**File content**)
+- Catching files the page should not send
+
+## Caveats
+
+- Recording is blocked while a file is offered, received and added as a step.
+- Large files take time: first to transfer, then to fingerprint. Wait for the **File Received** step to appear before you continue.
+- The session keeps received files only until the next replay or regeneration. To download a file again, replay the session to its step or regenerate the timeline.
+- Files that change every time the page sends them, such as exports with a timestamp, fail a **File content** check. See [File checks](#file-checks) for which check to use.
+- A file that no step expects fails the run. This includes a file you declined or cancelled while recording, unless you delete the step that starts the transfer.
+- **Download file** works for files up to 100 MB.
+- Scenarios recorded with the earlier file-download steps cannot be loaded anymore. Record them again.
+
+## Common errors
+
+### In the recorder
+
+Errors appear in a **File error** dialog. The messages of **File checks** appear under their field instead, and **Save checks** stays disabled until the value is corrected.
+
+| Error | Meaning | What to do |
+|-------|---------|------------|
+| **File transfer timed out** | No data arrived for 60 seconds, or the transfer took longer than 10 minutes. | Try again. If it keeps happening, check that the application sends the file without stalling, or use a smaller file. |
+| **File too large to fetch through the recorder** | **Download file** works only for files up to 100 MB. | The step and its checks still work. To inspect the file, get it from the application directly. |
+| **Unable to get download file content** | The session does not have the file, for example after a replay. | Replay the session to the step or regenerate the timeline, then try again. |
+| **File not found** | The recorder answered a file the session no longer knows, for example one already declined automatically. | No action needed. Check the dialogs for what happened to the file. |
+| **Enter a whole number of bytes.** | The expected size is not a whole number. | Correct the value in **File checks**. |
+| **Enter 64 hexadecimal characters.** | The expected SHA-256 is not 64 hexadecimal characters. | Correct the value, or copy it again from the file. |
+| **File waiting for confirmation**, **File transfer in progress** | An action was sent while a file was still waiting for an answer or still arriving. Until the file is settled, the session refuses recording, editing, saving, replaying and downloading. | Answer the file or wait for the transfer to finish, then try again. |
+| **Unexpected file: &lt;file&gt;** | During **Regenerate timeline** or a replay to the last step, the page sent a file that no step expects. | See [Unexpected files](#unexpected-files). |
+| **Unable to execute step: File size mismatch for &lt;file&gt;: expected &lt;bytes&gt;, got &lt;bytes&gt;** | During a replay or **Regenerate timeline**, the file's size differs from **Expected size**. | Check whether the file changed on purpose. If it did, update the value in **File checks**, or choose **Arrival only**. |
+| **Unable to execute step: File SHA256 mismatch for &lt;file&gt;: expected &lt;SHA-256&gt;, got &lt;SHA-256&gt;** | During a replay or **Regenerate timeline**, the file's content differs from **Expected content (SHA-256)**. | Check whether the file changed on purpose. If it did, enter the new SHA-256 from the message, or choose **File size** or **Arrival only**. |
+| **File already confirmed**, **File already received** | The file was answered twice, or it already has its **File Received** step. | No action needed. To remove the file from the scenario, delete its **File Received** event on the [Session Timeline](/codeless-recorder/session-timeline). |
+
+### In the Session Player
+
+When a run fails because of a received file, the [Session Player](/session-player/overview) shows the error message in the bottom bar and, on the failed step, in the header of the failed session. Click the message to open **Error details**, where **Copy** copies the full text. **Inspect error** jumps to the failed step.
+
+File checks can be changed only in the recorder: open the scenario, then the **File Received** step, then **File checks**.
+
+| Error | Meaning | What to do |
+|-------|---------|------------|
+| **Step N: Unable to execute step: File size mismatch for &lt;file&gt;: expected &lt;bytes&gt;, got &lt;bytes&gt;** | The file's size differs from **Expected size**, even by one byte. | Check whether the file changed on purpose. If it did, enter the size after **got** in **File checks**, or choose **Arrival only**. |
+| **Step N: Unable to execute step: File SHA256 mismatch for &lt;file&gt;: expected &lt;SHA-256&gt;, got &lt;SHA-256&gt;** | The file's content differs from **Expected content (SHA-256)**. | Check whether the file changed on purpose. If it did, enter the SHA-256 after **got** in **File checks**, or choose **File size** or **Arrival only**. |
+| **Step N: Unable to execute step: Received file mismatch: expected &lt;file&gt;, got &lt;file&gt;** | The page sent a different file from the one the **File Received** step expects, for example with a new name, and the expected file sent no data for 60 seconds. | Check whether the page now sends a different file on purpose. If it does, delete the **File Received** step in the recorder and record it again. |
+| **Unexpected file: &lt;file&gt; (arrived at step &lt;n&gt;)** | The page sent a file that no step expects. Several files are listed in one message, separated by commas. The player also shows an **Unexpected File** event with an **Unexpected file** card. | See [Unexpected files](#unexpected-files). |
+
+## FAQ
+
+<details>
+<summary>Why did my run fail with "Unexpected file"?</summary>
+
+The page sent a file that no step of the scenario expects, often one you declined while recording. Re-record that part and accept the file, or delete the step that makes the page send it. If the file should not be sent, have the application fixed so it stops sending it. See [Unexpected files](#unexpected-files).
+
+</details>
+
+<details>
+<summary>My file is different on each run. Which check should I use?</summary>
+
+Use **File size** if only small parts change, or **Arrival only** for generated files such as reports with timestamps. **File content** fails whenever any byte changes.
+
+</details>
+
+<details>
+<summary>Where do I get a file's SHA-256?</summary>
+
+By default, **Expected content (SHA-256)** is filled in from the file received while recording. To compute it yourself, [download the file](#downloading-a-received-file) and run `shasum -a 256 <file>` on macOS or Linux, or `certutil -hashfile <file> SHA256` on Windows.
+
+</details>
+
+<details>
+<summary>Why can't I download the file?</summary>
+
+The current session does not have the file yet. Choose **Replay session to this step** or **Regenerate timeline** so the page sends the file again, then choose **Download file**. You also cannot download while the recorder is busy, or download a file larger than 100 MB.
+
+</details>

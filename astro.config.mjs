@@ -151,6 +151,7 @@ export default defineConfig({
 										{ label: 'Mouse Hover', link: '/codeless-recorder/mouse-hover' },
 										{ label: 'Movie Checker', link: '/codeless-recorder/movie-checker' },
 										{ label: 'Pauses', link: '/codeless-recorder/pauses' },
+										{ label: 'Received Files', link: '/codeless-recorder/received-files' },
 										{ label: 'Screenshots', link: '/codeless-recorder/screenshots' },
 										{ label: 'Scroll', link: '/codeless-recorder/scroll' },
 										{ label: 'Typing and Special Keys', link: '/codeless-recorder/typing-and-special-keys' },

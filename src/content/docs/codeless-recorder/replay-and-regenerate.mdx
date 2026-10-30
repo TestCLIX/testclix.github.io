@@ -49,6 +49,12 @@ When re-executing a [mouse click](/codeless-recorder/mouse-click) event, TestCLI
 
 Regenerate takes longer than replay because it captures a new screenshot after each action.
 
+## Received files after replay
+
+The session keeps [received files](/codeless-recorder/received-files) only until the next replay or regeneration. To download a file again, replay the session to its **File Received** step or regenerate the timeline.
+
+Regenerate and a replay to the last step fail with **Unexpected file** when the page sends a file that no step expects, for example one you declined while recording. See [Unexpected files](/codeless-recorder/received-files#unexpected-files).
+
 ## Common errors
 
 | Error | Meaning | What to do |

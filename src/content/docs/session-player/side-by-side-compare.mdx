@@ -21,3 +21,7 @@ This mode is particularly effective when a session fails because an interaction 
 - **Error Session**: The button is missing.
 
 Seeing these states side by side makes the cause of the failure immediately apparent.
+
+### Unexpected files
+
+If the page sends a file that no step of the scenario expects, the run fails. The error session shows an extra **Unexpected File** event, and the origin side shows **Not in the scenario** at that position. See [Received Files](/codeless-recorder/received-files#unexpected-files).
