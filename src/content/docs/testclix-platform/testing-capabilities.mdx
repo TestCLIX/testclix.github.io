@@ -17,6 +17,7 @@ Use the test type that matches the question you want answered:
 - Choose **Website Scenario** when you need to validate a full user journey such as login, checkout, or form submission.
 - Choose **Website Availability** when you want a fast signal that the website is reachable, returns the expected HTTP status, and passes technical checks such as SSL validation.
 - Choose **Website Vitals** when you want to track performance quality over time using thresholds for Web Vitals and Lighthouse scores.
+- Choose **DNS Test** when you want to check that DNS records are in place and unchanged, or get an alert before a domain expires.
 
 ## Comparison at a Glance
 
@@ -25,6 +26,7 @@ Use the test type that matches the question you want answered:
 | **Website Scenario** | End-to-end user flows in Chrome or Firefox | Slowest | Functional and visual behavior | A user step fails, content is wrong, or the UI changes unexpectedly |
 | **Website Availability** | Fast technical health checks | Fastest | Reachability, HTTP status, and SSL checks | The website is down, returns an unexpected status, or has an SSL problem |
 | **Website Vitals** | Performance monitoring | Medium | Web Vitals and Lighthouse thresholds | LCP, CLS, TBT, TTI, or score thresholds regress |
+| **DNS Test** | DNS and domain health checks | Fast | DNS records and domain expiration (WHOIS) | A record is missing or changed, the DNS server is unavailable, or the domain expires soon |
 
 ## Common Monitoring Setups
 
@@ -44,6 +46,7 @@ Most teams get the best coverage by combining test types instead of relying on o
 - An SSL certificate is close to expiry or misconfigured: use **Website Availability**.
 - A page works in one region but fails or slows down in another: run the test from multiple **locations**.
 - A release causes slower rendering or layout instability: use **Website Vitals**.
+- A DNS record changes unexpectedly or a domain is close to expiry: use **DNS Test**.
 
 ## Website Tests
 
@@ -65,6 +68,12 @@ Most teams get the best coverage by combining test types instead of relying on o
   href="/website-vitals/overview"
 />
 
+<LinkCard
+  title="DNS Test"
+  description="Run lightweight checks of DNS records and domain expiration."
+  href="/dns-test/overview"
+/>
+
 ## Related Analysis Tools
 
 These features help you investigate failures, reduce false positives, and understand what changed during a run:
@@ -81,6 +90,7 @@ Today, this page covers **web testing capabilities only**.
 That means TestCLIX is currently designed for:
 
 - website uptime, HTTP status, and SSL checks,
+- DNS record and domain expiration checks,
 - browser-based end-to-end journeys,
 - visual regression detection,
 - and web performance monitoring.

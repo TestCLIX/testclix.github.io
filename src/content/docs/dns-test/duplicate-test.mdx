@@ -1,0 +1,138 @@
+---
+title: Duplicate a DNS Test
+---
+
+import { Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
+import cfDuplicateDnsTest  from '../../../assets/dns-test/duplicate_dns_test.png';
+
+
+## Overview
+
+**Duplicate** creates a brand-new [DNS test](/dns-test/overview) from an existing one, copying its configuration so you don't have to set it up again. The duplicate is a new, independent test - it starts with a clean run history and never affects the test you copied from.
+
+Duplicating a test is useful when you want to:
+
+- Monitor the same domain from a different [location](/dns-test/location).
+- Run the same records on a different schedule.
+- Reuse a working setup without touching the original.
+
+## What Gets Copied
+
+- **The full test configuration** - domain, [DNS records](/dns-test/dns-records), DNS server, [domain expiration](/dns-test/domain-expiration) settings, and [notifications](/dns-test/alarm-notifications).
+
+:::note
+A DNS test is a non-visual test, so there is **no recorded session** to copy - only the configuration is duplicated.
+:::
+
+## What Is Not Copied
+
+The duplicate is a **new, independent test** and inherits no history from the source:
+
+- No past results, statuses, or trends.
+- No triggered [alarms or notification history](/dns-test/alarm-notifications).
+
+## What You Can Change While Duplicating
+
+Anything you leave untouched is inherited from the source test.
+
+| Setting              | Required? | Notes                                                                 |
+|----------------------|-----------|-----------------------------------------------------------------------|
+| **Name**             | Yes       | Up to **32 characters**.                                              |
+| **Parent directory** | No        | Where the duplicate is placed. Defaults to the source's directory.    |
+| **Location**         | No        | Run the duplicate from a different [region](/dns-test/location).      |
+| **Schedule**         | No        | Turn scheduled monitoring on or off for the duplicate.                |
+
+:::note
+The **domain** is shown read-only. To monitor a different domain, [create a new DNS test](/dns-test/create-test).
+:::
+
+## How to Duplicate a DNS Test
+
+<Steps>
+
+1. Find the DNS test you want to copy in your workspace.
+
+2. Open the three-dot menu and choose **Duplicate DNS test**.
+
+3. The **Duplicate DNS test** dialog opens with this message:
+
+   > *"Duplicating an existing DNS test - &lt;source test name&gt;. You can change the name, parent directory, location, and schedule. All other settings are inherited from the original DNS test."*
+
+   Review the **Name**. It is prefilled with a default based on the source - edit it if you want.
+
+   > Default: *"Domain check (copy)"* (for a source test named *Domain check*)
+
+4. *(Optional)* Adjust **Parent directory**, **Location**, or **Schedule**.
+
+5. Click **Duplicate**. TestCLIX creates the new test and opens it, ready to run.
+
+     <img src={cfDuplicateDnsTest.src} alt="The Duplicate DNS test dialog, showing the read-only domain" width="50%"/>
+
+</Steps>
+
+### Validation rules
+
+- The **Name** is prefilled with **_&lt;source name&gt;_ (copy)**. You can keep it or replace it.
+- **Name is required** and limited to **32 characters**. If the default name would exceed 32 characters, it is trimmed to fit - shorten it further if you like.
+  > *"Name is required."*
+  > *"Name must be 32 characters or fewer."*
+
+:::note
+Duplicating requires **write access** to the project. If the option is missing or disabled, your role may be read-only - see [Roles & Permissions](/project-management/permissions).
+:::
+
+## Error Handling
+
+| What happened                | What you see                                                     | What to do                                                                         |
+|------------------------------|------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| **Name missing or too long** | *"Name is required."* / *"Name must be 32 characters or fewer."* | Enter a name of 32 characters or fewer.                                            |
+| **No write permission**      | The **Duplicate** action is unavailable.                         | Request write access - see [Roles & Permissions](/project-management/permissions). |
+
+## Best Practices
+
+- **Name for context, not just uniqueness.** With only 32 characters, favor short, meaningful names like `example.com – EU` or `MX records (prod)`.
+- **Inherit by default, override on purpose.** Change a setting only when the duplicate genuinely needs to differ.
+- **Change location for regional copies.** Duplicating per region is the cleanest way to check the same domain from multiple places.
+
+## Related
+
+<CardGrid>
+  <LinkCard
+    title="Location"
+    description="Run a duplicated test from a different region."
+    href="/dns-test/location"
+  />
+  <LinkCard
+    title="Alarm and Notifications"
+    description="Configure how a duplicated test evaluates errors and alerts."
+    href="/dns-test/alarm-notifications"
+  />
+  <LinkCard
+    title="Roles & Permissions"
+    description="See which roles can create and duplicate tests."
+    href="/project-management/permissions"
+  />
+</CardGrid>
+
+## FAQ
+
+<details>
+<summary>Does duplicating affect the original DNS test?</summary>
+
+No. The duplicate is fully independent. Changing or deleting it never affects the source, and vice versa.
+
+</details>
+
+<details>
+<summary>Will the duplicate include past results?</summary>
+
+No. A duplicate starts with a clean history and builds its own results from its first run.
+
+</details>
+
+<details>
+<summary>Can I change the domain in the duplicate?</summary>
+
+No. The domain is read-only in the **Duplicate DNS test** dialog. Create a new DNS test to monitor a different domain.
+
+</details>

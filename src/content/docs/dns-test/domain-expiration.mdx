@@ -1,0 +1,124 @@
+---
+title: Domain Expiration
+---
+
+import { Tabs, TabItem, Steps, Badge, LinkCard, CardGrid } from '@astrojs/starlight/components';
+import cfMonitoringSettings  from '../../../assets/dns-test/dns_monitoring_settings.png';
+import cfMonitoringSettingsFilled  from '../../../assets/dns-test/dns_monitoring_settings_filled.png';
+
+## Introduction
+
+Domains usually renew once a year or less often, so an expiry date is easy to forget.
+Domain expiration monitoring reads your domain's expiration date using WHOIS and warns you before the date arrives.
+
+You can use it on its own or together with [DNS records](/dns-test/dns-records).
+
+## How It Works
+
+Choose a **Domain Expiry Threshold**. The test reads the domain's expiration date using WHOIS and fails when the domain expires within the chosen number of days. Choose **Disabled** to turn domain expiration monitoring off.
+
+The test fails, and notifications are sent, when the domain expires within the chosen threshold.
+
+### Domain Expiry Threshold
+
+*"Choose how many days before your domain expires your test fails and you receive a notification. Checked using WHOIS."*
+
+It works like **SSL Expiry Threshold** in Website Availability, with one extra option, **Disabled**. The available options are:
+
+- Disabled
+- 0 days
+- 7 days
+- 14 days
+- 30 days
+- 60 days
+- 90 days
+
+A new test starts with **30 days**.
+
+The threshold is a warning threshold in days. With **0 days**, monitoring is on, but you get no warning in advance: the test fails once the domain has expired. With **Disabled**, the expiration date is not checked at all.
+
+### When WHOIS Has No Expiration Date
+
+Some registries don't publish expiration dates in WHOIS, for example `.de`. For such a domain the run fails with the message *"WHOIS for '&lt;domain&gt;' reports no expiration date; expiration cannot be monitored for this registry"*, and **Domain expires** shows *No date* in History.
+
+DNS records in the same test are still checked and keep their own results, but the run fails because of WHOIS. When a record fails too, **Message** shows both reasons, separated by a semicolon, for example:
+
+*"DNS mismatch: expected '&lt;expected value&gt;' but got '&lt;actual value&gt;'; WHOIS for '&lt;domain&gt;' reports no expiration date; expiration cannot be monitored for this registry"*
+
+To check only the records for such a domain, set **Domain Expiry Threshold** to **Disabled**.
+
+When the domain is not registered, the run fails with the message *"Domain '&lt;domain&gt;' is not registered"*, and **Domain expires** shows *No date*. In both cases, **Message** in History shows the reason.
+
+### WHOIS Caching
+
+WHOIS results are cached for **6 hours**. A WHOIS-only test scheduled more often than every 6 hours gives no extra benefit. The dialog shows this as a hint.
+
+:::tip
+For a WHOIS-only test, choose **Every 6h** or **Every 24h**.
+:::
+
+## Configuration
+
+<Tabs>
+  <TabItem label="New test" icon="add-document">
+    <Steps>
+
+    1. Navigate to **Workspace** using the left sidebar menu.
+
+    2. Click the **Create** button on the right side.
+
+    3. Select **DNS test**.
+
+    4. In **Monitoring settings**, **Domain Expiry Threshold** is set to 30 days by default.
+
+    5. Choose another number of days if needed, or **Disabled** to turn monitoring off.
+
+    6. Save your configuration.
+
+       <img src={cfMonitoringSettings.src} alt="The Monitoring settings with a Domain Expiry Threshold selected" width="50%"/>
+
+    </Steps>
+  </TabItem>
+  <TabItem label="Editing test" icon="pencil">
+    <Steps>
+
+    1. Navigate to **Workspace** using the left sidebar menu.
+
+    2. Locate the test you want to modify.
+
+    3. Open the test settings using one of the following methods:
+       - On the overview page, click the pencil icon next to the **Options** section.
+       - On any page, click the three-dot menu and select **Edit properties**.
+
+    4. In **Monitoring settings**, find **Domain Expiry Threshold**.
+
+    5. Choose the number of days, or **Disabled** to turn monitoring off.
+
+    6. Save your configuration.
+
+       <img src={cfMonitoringSettingsFilled.src} alt="The Monitoring settings with a Domain Expiry Threshold selected" width="50%"/>
+
+    </Steps>
+  </TabItem>
+</Tabs>
+
+## Results
+
+The [History](/dns-test/statuses#run-status) tab shows **Domain expires** (the date) for each run.
+
+When a run fails because of the threshold, it counts toward your [Alarm and Notifications](/dns-test/alarm-notifications) settings, like any other failed run. The test enters the <Badge text="Error" variant="danger"/> status when **Failures to alarm** is reached.
+
+## Related
+
+<CardGrid>
+  <LinkCard
+    title="DNS Records"
+    description="Check records in the same test."
+    href="/dns-test/dns-records"
+  />
+  <LinkCard
+    title="Alarm and Notifications"
+    description="Control when a failing test sends alerts."
+    href="/dns-test/alarm-notifications"
+  />
+</CardGrid>

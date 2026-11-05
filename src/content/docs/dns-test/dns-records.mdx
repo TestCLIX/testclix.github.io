@@ -1,0 +1,171 @@
+---
+title: DNS Records
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import cfDnsRecords  from '../../../assets/dns-test/dns_records.png';
+
+
+## Introduction
+
+The **DNS records** section of a [DNS test](/dns-test/overview) defines what the test checks. You choose a record type and decide whether the record only has to exist or has to match the values you enter.
+
+## Record Types
+
+You can check these record types: **A**, **AAAA**, **CNAME**, **MX**, **NS**, and **TXT**.
+
+## Add a Record
+
+Click **+** (**Add record**) to add a row. Each row has a **type**, a **mode**, and **one value**. A test can have up to **30 rows**.
+
+<img src={cfDnsRecords.src} alt="The DNS records section with rows in Exists and Equals mode"/>
+
+## Exists and Equals
+
+Each row uses one of two modes:
+
+- **Exists** passes when the domain has at least one record of that type. No value is needed.
+- **Equals** compares the record's values with what you enter.
+
+A type is checked either with **Exists** or with **Equals**, never both. If you mix them, you see:
+
+> *"A is already checked with Exists. Use one mode per type."*
+
+### How Equals Compares Values
+
+:::note
+**Equals** compares the full set of values, with nothing missing and nothing extra. If a domain has three MX records, list all three.
+
+Order doesn't matter, and trailing dots are ignored.
+:::
+
+### Several Values of One Type
+
+Add one row per value. After an **Equals** row, **+** adds another row of the same type. All rows of a type are checked together as one record.
+
+### Paste a List
+
+Paste a list of values to create one row per value. The list can have one value per line, as `dig +short` prints it, or be comma-separated.
+
+## Value Formats
+
+| Type    | Format                       | Example             | Error                                                                                |
+|---------|------------------------------|---------------------|--------------------------------------------------------------------------------------|
+| **A**     | IPv4 address                 | `192.0.2.1`         | *"Enter an IPv4 address such as 192.0.2.1"*                                          |
+| **AAAA**  | IPv6 address                 | `2001:db8::1`       | *"Enter an IPv6 address such as 2001:db8::1"*                                        |
+| **CNAME** | Hostname, **only one value** | `example.com`       | *"Enter a hostname such as example.com"* / *"CNAME allows only one value"*           |
+| **MX**    | Priority and host            | `10 mx.example.com` | *"Enter priority and host, such as 10 mx.example.com"*                               |
+| **NS**    | Hostname                     | `ns1.example.com`   | *"Enter a hostname such as ns1.example.com"*                                         |
+| **TXT**   | Text                         | `v=spf1 -all`       | See [TXT Rules](#txt-rules)                                                          |
+
+## TXT Rules
+
+| Rule                                                                            | Example                 | Error                                                       |
+|---------------------------------------------------------------------------------|-------------------------|-------------------------------------------------------------|
+| Quotes are optional when the value has no comma.                                | `v=spf1 -all` and `"v=spf1 -all"` are the same value. | -                                                           |
+| A value that contains a comma must be in double quotes.                         | `"x=1, y=2"`            | *"Wrap TXT values that contain a comma in double quotes"*   |
+| A quote inside a value must be escaped with a backslash.                        | `"say \"hi\", ok"`      | `Escape quotes inside the value as \"`                      |
+| Put each value in its own row.                                                  | `"a", "b"` in one row is not allowed. | *"Add each value in its own row"*                           |
+
+Long TXT records split into chunks, such as `"v=DKIM1; " "p=…"`, are compared by their joined content. You can paste them as `dig` prints them. There's no need to match the provider's chunking.
+
+## Limits and Duplicates
+
+The values of one type can be up to **1024 characters** in total. Above that, you see:
+
+> *"Values of this type are too long (max 1024 characters)"*
+
+:::tip
+For domains with many TXT records, **Exists** is the safer choice.
+:::
+
+Duplicates aren't allowed. Two rows are duplicates when their type, mode, and value match. Values are compared the way the test compares them: trailing dots are ignored and, for TXT, quotes are optional and chunks are joined.
+
+## DNS Server
+
+The **DNS server** is the server the test asks for your records' values. It has its own section in the dialog, above **DNS records**, and is always visible. One option is always selected. The available options are:
+
+| Option               | Address                                                                          |
+|----------------------|----------------------------------------------------------------------------------|
+| **Random**           | *"Chosen per run"*. This is the default.                                   |
+| **Cloudflare**       | 1.1.1.1                                                                          |
+| **Google**           | 8.8.8.8                                                                          |
+| **Quad9**            | 9.9.9.9                                                                          |
+| **Cisco OpenDNS**    | 208.67.222.222                                                                   |
+| **Vercara UltraDNS** | 64.6.64.6                                                                        |
+| **Custom**           | *"Your own IP"*. Enter it in **Custom IPv4 address**, for example 203.0.113.53. |
+
+With **Random**, TestCLIX chooses one of the predefined servers (Cloudflare, Google, Quad9, Cisco OpenDNS, or Vercara UltraDNS) for each run, so different runs can use different servers. [History](#where-you-see-the-dns-server) shows which server answered each run.
+
+### DNS Server and DNS Records
+
+The DNS server is used only to check DNS records. [Domain expiration](/dns-test/domain-expiration) is checked with WHOIS and doesn't use it.
+
+| The test has                         | DNS server                                                       |
+|--------------------------------------|------------------------------------------------------------------|
+| One or more DNS records              | Used. All records in the test are checked with the same server. |
+| No DNS records (Domain expiration only) | Saved, but not used. It is used once you add a record.      |
+
+:::tip
+To check records with several different DNS servers, create a separate test for each.
+:::
+
+### Remove All Records
+
+If you remove all records in **Edit DNS test**, the DNS server stays selected but is not used. The test then checks domain expiration only, so **Domain Expiry Threshold** must not be **Disabled**.
+
+### Where You See the DNS Server
+
+| Place        | What it shows                                                                                         |
+|--------------|-------------------------------------------------------------------------------------------------------|
+| **Overview** | The selected server: the address with the provider name, for example *1.1.1.1 (Cloudflare)*, or *Random (Chosen per run)*. When the test has no records, *· Not used* follows, and **DNS records** shows *No DNS records*. |
+| **History**  | The server that answered each run, in the **DNS server** field of the run entry, for example *64.6.64.6 (Vercara UltraDNS)*. See [History](/dns-test/statuses#history). |
+
+## Where You See Your Records
+
+The **Overview** tab lists the records under **DNS records**: each type, followed by its values separated by commas. Values are shown as you entered them, including quotes and trailing dots. A type checked with **Exists** shows *Record exists*. For example:
+
+| Type      | Values                                               |
+|-----------|------------------------------------------------------|
+| **A**     | `104.20.23.154, 172.66.147.243`                      |
+| **AAAA**  | *Record exists*                                      |
+| **CNAME** | `example.com`                                        |
+| **MX**    | `0 example-com.mail.protection.outlook.com`          |
+| **NS**    | `hera.ns.cloudflare.com., elliott.ns.cloudflare.com` |
+| **TXT**   | `v=spf1 -all, "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"`    |
+
+## Check Values in History
+
+In the [History](/dns-test/statuses#dns-records-results) tab, **Resolved** values are in a format you can copy straight into an **Equals** value.
+
+## Examples
+
+:::note
+These are real records at the time of writing, but records change. Check the current values with `dig` first:
+
+```sh
+dig +short example.com TXT
+```
+:::
+
+| Domain                         | Type · mode  | Value(s)                                                                                | Result                                       |
+|--------------------------------|--------------|-----------------------------------------------------------------------------------------|----------------------------------------------|
+| `example.com`                  | TXT · Equals | `v=spf1 -all` and `"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9"` (two rows)                        | Pass: quotes are optional                    |
+| `example.com`                  | TXT · Equals | `v=spf1 -all` only                                                                      | Error: one value is missing                  |
+| `AS13335.asn.cymru.com`        | TXT · Equals | `"13335 \| US \| arin \| 2010-07-14 \| CLOUDFLARENET - Cloudflare, Inc., US"`           | Pass: the comma is inside quotes             |
+| Any domain                     | MX · Exists  | No value                                                                                | Pass when the domain has any MX record       |
+
+## Related
+
+<CardGrid>
+  <LinkCard
+    title="Create a DNS Test"
+    description="See every field in the dialog."
+    href="/dns-test/create-test"
+  />
+  <LinkCard
+    title="Statuses"
+    description="Read the result for each record in History."
+    href="/dns-test/statuses"
+  />
+</CardGrid>

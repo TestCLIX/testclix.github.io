@@ -188,6 +188,19 @@ export default defineConfig({
 						{ label: 'Metrics', link: '/website-vitals/metrics' },
 					]
 				},
+					{
+						label: 'DNS Test',
+						items: [
+							{ label: 'Overview', link: '/dns-test/overview' },
+							{ label: 'Create a DNS Test', link: '/dns-test/create-test' },
+							{ label: 'DNS Records', link: '/dns-test/dns-records' },
+							{ label: 'Domain Expiration', link: '/dns-test/domain-expiration' },
+							{ label: 'Duplicate a DNS Test', link: '/dns-test/duplicate-test' },
+							{ label: 'Statuses', link: '/dns-test/statuses' },
+							{ label: 'Alarm and Notifications', link: '/dns-test/alarm-notifications' },
+							{ label: 'Location', link: '/dns-test/location' },
+						]
+					},
 				{
 					label: 'Secrets',
 					items: [

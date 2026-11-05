@@ -1,0 +1,194 @@
+---
+title: Statuses
+---
+
+import { Tabs, TabItem, Steps, Badge } from '@astrojs/starlight/components';
+import bolt from '../../../assets/statuses/bolt.svg';
+import clock from '../../../assets/statuses/clock.svg';
+import commandLine from '../../../assets/statuses/command_line.svg';
+import cfDnsAllHistory from '../../../assets/dns-test/dns_all_history.png';
+import cfDnsTestOverview  from '../../../assets/dns-test/dns_test_overview.png';
+import cfDnsRunsStatus  from '../../../assets/dns-test/dns_runs_status.png';
+import cfDnsStatusChange  from '../../../assets/dns-test/dns_status_change.png';
+import cfDnsRecordsListFailed  from '../../../assets/dns-test/dns_records_list_failed.png';
+import cfRunsInEvaluationPeriod  from '../../../assets/dns-test/runs_in_evaluation_period.png';
+import cfTriggerAckIcon from '../../../assets/statuses/dns_trigger_ack_icon.png';
+import cfTriggerAckThreeDot from '../../../assets/statuses/dns_trigger_ack_three_dot.png';
+
+## Introduction
+
+DNS test statuses help you quickly understand the current state of a **DNS test**.
+
+## DNS test statuses
+
+| Status       | Description                                                                                                            |
+|--------------|------------------------------------------------------------------------------------------------------------------------|
+| Not executed | The DNS check has been configured but not executed, and no results exist yet.                                          |
+| Valid        | The DNS check configuration is valid and ready, but the scheduler is not set.                                          |
+| Queued       | Manual check triggered. Queued until current check completes.                                                          |
+| Pass         | The DNS check executed successfully. All records matched and the domain is not close to expiring.                      |
+| Error        | The DNS check failed (e.g: record mismatch, missing record, DNS server unavailable, or domain expiring soon).          |
+| Acknowledged | The DNS check failed, but the error has been acknowledged.                                                             |
+
+## Where statuses appear
+
+DNS test statuses are visible in several places in TestCLIX:
+
+- **Workspace** - in the workspace tree, each DNS test displays a colored status indicator (dot) showing its current state. In workspace grid and table views, the current status is displayed as a status badge, such as **Pass**, **Error**, or **Acknowledged**.
+
+- **DNS test overview** - the **Overview** tab displays the current status together with execution and evaluation details.
+
+- **History** - the **History** tab shows how the DNS test status changed over time and how individual runs affected it.
+
+ <img src={cfDnsTestOverview.src} alt="A DNS test with its status shown on the Overview tab"/>
+
+
+## History
+
+The History tab combines two types of information:
+
+1. **Run history** - individual DNS test executions.
+2. **Status changes** - transitions between DNS test statuses.
+
+This helps track both execution failures and the resulting status updates.
+
+<img src={cfDnsAllHistory.src} alt="The History tab of a DNS test showing all history" />
+
+### Runs in evaluation period
+
+The **Runs in evaluation period** section displays DNS test executions included in the current evaluation window.
+
+It also shows:
+
+- **DNS test status** - the current overall state of the DNS test.
+- **Evaluation period** - the number of recent runs (1-50) taken into account when evaluating the status.
+- **Failures to alarm** - the number of failed runs required before the DNS test enters the <Badge text="Error" variant="danger"/> status.
+
+When the configured failure threshold is reached, TestCLIX changes the test status to <Badge text="Error" variant="danger"/>.
+
+:::note
+When **Evaluation period** and/or **Failures to alarm** settings are changed, the status is not recalculated immediately. The updated configuration is applied on the next DNS test execution.
+:::
+
+<img src={cfRunsInEvaluationPeriod.src} alt="The Runs in evaluation period section"/>
+
+For more information, see [Alarm and Notifications](/dns-test/alarm-notifications).
+
+### Run status
+
+Run status represents the result of a single DNS test execution. This is the default filter in the **History** tab.
+
+Each run entry includes:
+
+- **Trigger** - how the run started
+- **Executed at** - execution timestamp
+- **Message** - execution details or failure reason. When a run fails for several reasons, for example a record mismatch and WHOIS, they are all listed, separated by semicolons
+- **Run status** - execution result, such as <Badge text="Error" variant="danger"/> or <Badge text="Pass" variant="success"/>
+- **Domain expires** - the domain's expiration date, or *No date* when there is none, for example when **Domain Expiry Threshold** is **Disabled**, the domain is not registered, or WHOIS has no date. **Message** shows the reason (see [Domain Expiration](/dns-test/domain-expiration))
+- **DNS server** - the server that answered this run, for example *64.6.64.6 (Vercara UltraDNS)*, as on the Overview. With **Random**, this is how you see which server was used, also when the run failed before any record was checked. Shows *-* for a test without records
+- **DNS records** - how many records passed, for example *3/4 passed*, *WHOIS only* for a test without records, or *Not checked* when the run failed before the records were queried
+
+Common run messages include:
+
+| Message                                                                         | Meaning                                                    |
+|---------------------------------------------------------------------------------|------------------------------------------------------------|
+| *"DNS check passed"*                                                            | All checks passed.                                         |
+| *"DNS mismatch: expected '192.1.2.4' but got '104.20.23.154, 172.66.147.243'"* | An **Equals** record doesn't match the resolved values.    |
+| *"DNS query timed out"*                                                         | The DNS server didn't answer. The records are not checked. |
+
+#### Trigger types
+
+| Trigger                                                                                              | Description                                                                      |
+|------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| <img src={bolt.src} alt="Manual trigger" class="status-trigger-icon" style="max-width: 24px"/>       | Started manually by a user.                                                      |
+| <img src={clock.src} alt="Scheduled trigger" class="status-trigger-icon" style="max-width: 24px"/>   | Started automatically by the configured scheduler at a defined interval or time. |
+| <img src={commandLine.src} alt="System trigger" class="status-trigger-icon" style="max-width: 24px"/>| Started automatically by TestCLIX as part of an internal system action.          |
+
+<img src={cfDnsRunsStatus.src} alt="The Run entries in the History tab, with the Domain expires, DNS server and DNS records columns"/>
+
+#### DNS records results
+
+Click **DNS records** in a run entry to open the result for each record:
+
+- **Type** - the record type
+- **Expected** - the values you entered, or *Record exists* for **Exists**
+- **Resolved** - the values that were resolved
+- **Evaluation** - a green or red icon with the outcome: *Values match* or *Values mismatch* for **Equals**, *Record found* or *Record not found* for **Exists**
+- **Message** - details about the result
+
+Failed records open automatically.
+
+On small screens, each record is one line with its type and evaluation. Tap it to see **Expected** and **Resolved**.
+
+:::tip
+**Resolved** values are in a format you can copy straight into an **Equals** value. See [DNS Records](/dns-test/dns-records).
+:::
+
+<img src={cfDnsRecordsListFailed.src} alt="The DNS records list for a run, with a failed record open"/>
+
+### Status change
+
+Status changes describe transitions between DNS test states. This is another filter in the **History** tab.
+
+Examples:
+
+- **Error** → **Acknowledged**
+- **Acknowledged** → **Error**
+- **Error** → **Pass**
+
+Each record contains:
+
+- **Info** - additional context
+- **Executed at** - when the change happened
+- **Message** - transition reason
+- **Status change** - previous and current status
+
+Common messages include:
+
+- **Manually acknowledged**
+- **Test recovered**
+- **Test failed**
+
+<img src={cfDnsStatusChange.src} alt="Status change entries in the History tab." />
+
+## Manual acknowledgement
+
+When a DNS test enters the <Badge text="Error" variant="danger"/> status, you can acknowledge the error to indicate that the issue is known and is being handled.
+
+<Tabs>
+  <TabItem label="Three-dot menu">
+    <Steps>
+
+    1. Locate the DNS test you want to update.
+
+    2. Open the three-dot menu.
+
+    3. Select **Mark error as acknowledged**.
+
+         <img src={cfTriggerAckThreeDot.src} alt="The Mark error as acknowledged in the three-dot menu of a DNS test" />
+
+    </Steps>
+  </TabItem>
+
+  <TabItem label="Top action panel">
+    <Steps>
+
+    1. Open the DNS test details page.
+
+    2. In the top action panel, click the **Mark error as acknowledged** icon.
+
+         <img src={cfTriggerAckIcon.src} alt="The Mark error as acknowledged icon in the top action panel of a DNS test" />
+
+    </Steps>
+  </TabItem>
+</Tabs>
+
+:::caution
+Acknowledging an error resets the current **Evaluation period**.
+
+All runs in the active evaluation window are cleared, including both <Badge text="Error" variant="danger"/> and <Badge text="Pass" variant="success"/> results. Evaluation restarts with the next test execution.
+:::
+
+The acknowledgement is recorded in **History** as a status change entry with the message **Manually acknowledged**.
+
+If a later run succeeds, TestCLIX automatically updates the test status and adds an entry such as **Test recovered**.

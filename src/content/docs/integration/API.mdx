@@ -269,7 +269,7 @@ produced vitals results.
 
 `POST /v1/api/execute/{test_id}`
 
-Triggers execution of a **[Website Scenario](/website-scenario/overview)**, **[Website Availability](/website-availability/overview)**, or **[Website Vitals](/website-vitals/overview)** test.
+Triggers execution of a **[Website Scenario](/website-scenario/overview)**, **[Website Availability](/website-availability/overview)**, **[Website Vitals](/website-vitals/overview)**, or **[DNS](/dns-test/overview)** test.
 The limit of executions is defined by your Test Execution package.
 
 
@@ -380,7 +380,8 @@ curl https://api.testclix.com/v1/api/history/{test_id} -H "x-api-key: {YOUR_API_
 ```
 
 The fields present on each item depend on the test type (for example,
-**Website Vitals** runs include `vitals_results`).
+**Website Vitals** runs include `vitals_results`, and **[DNS](/dns-test/overview)**
+runs include `dns_server`, `dns_results`, and `dns_expiration_date`).
 
 A non-empty `har_file` means the run has a HAR file available - use the
 item's `created_at` with the [HAR endpoint](#download-har-file) to

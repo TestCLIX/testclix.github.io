@@ -1,0 +1,110 @@
+---
+title: Create a DNS Test
+---
+
+import { Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
+import cfCreateDnsTest from '../../../assets/dns-test/create_dns_test_dialog.png';
+import cfMonitoringSettings  from '../../../assets/dns-test/dns_monitoring_settings.png';
+
+## Introduction
+
+A [DNS test](/dns-test/overview) checks DNS records, domain expiration, or both. You configure all of this in a single dialog.
+
+:::note
+A DNS test needs at least one record or a **Domain Expiry Threshold** other than **Disabled**. If it has neither, you see:
+
+*"Add at least one record or choose a Domain Expiry Threshold."*
+:::
+
+## Where to Create It
+
+<Steps>
+
+1. Navigate to **Workspace** using the left sidebar menu.
+
+2. Click the **Create** button on the right side.
+
+3. Select **DNS test**.
+
+4. In the **Create DNS test** dialog, fill in the fields described below.
+
+5. Save your configuration.
+
+   <img src={cfCreateDnsTest.src} alt="The Create DNS test dialog, general fields" width="50%"/>
+
+
+</Steps>
+
+The same dialog is titled **Edit DNS test** when you edit a test.
+
+## General Fields
+
+| Field                | Required? | Notes                                                                                                     |
+|----------------------|-----------|-----------------------------------------------------------------------------------------------------------|
+| **Test name**        | Yes       | Up to **32 characters**.                                                                                  |
+| **Parent directory** | Yes       | Where the test is placed in your workspace.                                                               |
+| **Domain**           | Yes       | For example, `example.com`. Up to **253 characters**, with no protocol or path.                           |
+| **Location**         | Yes       | The region the check runs from. See [Location](/dns-test/location).                                       |
+| **Scheduler**        | Yes       | How often the test runs. See [Scheduler](#scheduler).                                                     |
+| **Test description** | No        | Up to **256 characters**.                                                                                 |
+| **Test tags**        | No        | Tags for the test.                                                                                        |
+
+:::caution
+You **can't change the domain after creation**. It is read-only in **Edit DNS test** and **Duplicate DNS test**.
+:::
+
+### Scheduler
+
+| Option           | Description                  |
+|------------------|------------------------------|
+| **No scheduler** | The test runs only when you start it. |
+| **Every 1min**   | *"Run test 1440 times per day"* |
+| **Every 5min**   | *"Run test 288 times per day"* |
+| **Every 6h**     | *"Run test 4 times per day"*   |
+| **Every 24h**    | *"Run test 1 time per day"*    |
+
+Click the clock button to preview the next runs.
+
+**Every 24h** adds **Custom run rules**, the same as for Website Availability. For each day of the week, you can choose a run time or turn the day off. Rules use the location's time zone, and **Reset rules** restores the defaults. See [Daily Run Times](/testclix-platform/schedule-monitoring#daily-run-times).
+
+## Monitoring Settings
+
+| Field                            | Notes                                                                                                                                       |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| **Domain Expiry Threshold**      | **Disabled**, or 0, 7, 14, 30 (default), 60, or 90 days. Checked using WHOIS; **Disabled** turns domain expiration monitoring off. See [Domain Expiration](/dns-test/domain-expiration). |
+| **DNS server**                   | **Random** (default), **Cloudflare**, **Google**, **Quad9**, **Cisco OpenDNS**, **Vercara UltraDNS**, or **Custom**. Used only for DNS records. See [DNS Server](/dns-test/dns-records#dns-server). |
+| **DNS records**                  | The records to check. See [DNS Records](/dns-test/dns-records).                                                                             |
+
+<img src={cfMonitoringSettings.src} alt="The Monitoring settings section of the dialog, with expiration monitoring on and a few DNS records added" width="50%"/>
+
+## Advanced Options
+
+Under **Advanced options**, expand **Alarm & Notifications**.
+
+| Field                   | Notes                                       |
+|-------------------------|---------------------------------------------|
+| **Error notifications** | **OFF** or **ON**.                          |
+| **Evaluation period**   | The number of recent runs to evaluate, 1-50. |
+| **Failures to alarm**   | The number of failed runs to trigger the alarm, 1-50. |
+
+These settings work the same as for Website Availability. See [Alarm and Notifications](/dns-test/alarm-notifications).
+
+## Related
+
+<CardGrid>
+  <LinkCard
+    title="DNS Records"
+    description="Choose what to check and how values are compared."
+    href="/dns-test/dns-records"
+  />
+  <LinkCard
+    title="Domain Expiration"
+    description="Get an alert before your domain expires."
+    href="/dns-test/domain-expiration"
+  />
+  <LinkCard
+    title="Schedule Monitoring"
+    description="Learn how schedules use the slots in your plan."
+    href="/testclix-platform/schedule-monitoring"
+  />
+</CardGrid>

@@ -1,0 +1,94 @@
+---
+title: Overview
+---
+
+import { LinkCard } from '@astrojs/starlight/components'
+
+## Lightweight DNS and Domain Checks
+
+A **DNS test** checks that your domain's DNS records are what you expect and that the domain itself is not about to expire.
+
+A DNS test can check:
+
+- **DNS records** - A, AAAA, CNAME, MX, TXT, and NS,
+- **domain expiration** - using WHOIS,
+- or **both**.
+
+Each test needs at least one record or a **Domain Expiry Threshold** other than **Disabled**.
+
+## When to Use DNS Test
+
+Choose this test type when you want to know that a record is missing or has changed, or that a domain needs renewing, without making a request to your website.
+
+This is a strong fit for:
+
+- watching A, AAAA, and CNAME records for unexpected changes,
+- confirming that MX records still point to your mail provider,
+- checking that TXT records such as SPF and DKIM are in place,
+- confirming that your domain uses the expected name servers,
+- and getting an alert before a domain expires.
+
+## What It Does Well
+
+A DNS test is lightweight and can run as often as every minute.
+
+- It can check that a record exists, or that its values match exactly.
+- It checks records with the DNS server you choose: **Random** (the default), one of five public resolvers such as **Cloudflare** or **Google**, or your own.
+- It warns you before a domain expires, using a threshold of up to 90 days.
+- It shows the result for each record in **History**, so you can see which record failed and what was resolved.
+
+A DNS test uses the same subscription slots as **[Website Availability](/website-availability/overview)**. See [Schedule Slots](/testclix-platform/schedule-monitoring#schedule-slots).
+
+## What It Does Not Replace
+
+A DNS test checks DNS records and domain expiration, but it does not check whether your website responds.
+
+If you need to verify that a website is reachable, returns the expected HTTP status, or has a valid SSL certificate, use **[Website Availability](/website-availability/overview)**.
+
+If you need to verify that a user can log in, complete checkout, or submit a form, use **[Website Scenario](/website-scenario/overview)**.
+
+If you need to monitor performance quality over time, use **[Website Vitals](/website-vitals/overview)**.
+
+## Explore DNS Test
+
+<LinkCard
+  title="Create a DNS Test"
+  description="Create a test and configure every field in the dialog."
+  href="/dns-test/create-test"
+/>
+
+<LinkCard
+  title="DNS Records"
+  description="Choose record types, compare values with Exists or Equals, and pick a DNS server."
+  href="/dns-test/dns-records"
+/>
+
+<LinkCard
+  title="Domain Expiration"
+  description="Use WHOIS to get an alert before your domain expires."
+  href="/dns-test/domain-expiration"
+/>
+
+<LinkCard
+  title="Duplicate a DNS Test"
+  description="Create a new test from an existing one without configuring it again."
+  href="/dns-test/duplicate-test"
+/>
+
+<LinkCard
+  title="Statuses"
+  description="Understand test statuses and read the per-record results in History."
+  href="/dns-test/statuses"
+/>
+
+<LinkCard
+  title="Alarm and Notifications"
+  description="Control when a test enters the Error status and when alerts are sent."
+  href="/dns-test/alarm-notifications"
+/>
+
+<LinkCard
+  title="Location"
+  description="Choose the region your DNS checks run from."
+  href="/dns-test/location"
+/>

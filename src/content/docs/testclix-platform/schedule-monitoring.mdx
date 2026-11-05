@@ -30,7 +30,7 @@ Slots come in two product groups, and each group serves different test types:
 
 - **Visual Monitoring** slots power **Website Scenario** and **Website Vitals** tests.
   They are purchased individually, one slot per frequency.
-- **Availability Testing** slots power **Website Availability** tests.
+- **Availability Monitoring** slots power **Website Availability** and **DNS** tests.
   They are sold in packs of 10 slots.
 
 A slot is tied to a specific frequency - for example, a *Visual Monitoring every 5 Minutes* slot can only schedule a test that runs every 5 minutes.
@@ -39,7 +39,7 @@ To check how many slots are in use and how many remain, open **Packet usage** in
 <img src={packetUsage.src} alt="Packet usage view" width="50%" />
 
 When you change a test's schedule, the old slot is released and a new one is consumed.
-Setting a test to **Do not schedule** frees the slot entirely.
+Setting a test to **No scheduler** frees the slot entirely.
 
 ## Available Frequencies
 
@@ -55,14 +55,14 @@ The frequencies available depend on the slot group your test type uses.
 | Every 1 hour | Runs every 60 minutes |
 | Every 6 hours | Runs every 6 hours |
 | Every 24 hours | Runs once per day (see [Daily Run Times](#daily-run-times)) |
-| Do not schedule | No automatic execution |
+| No scheduler | No automatic execution |
 
 A **Website Scenario** test can use any of these frequencies.
 
 A **Website Vitals** test always runs once per day, so it consumes an *every 24 hours* slot - the same slot type used by daily Website Scenario tests.
 One purchased daily slot can therefore schedule either a daily Scenario or a Vitals test.
 
-### Availability Testing - Website Availability
+### Availability Monitoring - Website Availability & DNS Test
 
 | Frequency | Interval |
 |-----------|----------|
@@ -70,7 +70,7 @@ One purchased daily slot can therefore schedule either a daily Scenario or a Vit
 | Every 5 min | Runs every 5 minutes |
 | Every 6 hours | Runs every 6 hours |
 | Every 24 hours | Runs once per day (see [Daily Run Times](#daily-run-times)) |
-| Do not schedule | No automatic execution |
+| No scheduler | No automatic execution |
 
 ## Daily Run Times
 
