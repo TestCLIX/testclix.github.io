@@ -1,0 +1,31 @@
+---
+title: Test Browser
+---
+
+import testBrowserSettingsImg from '../../../assets/test-browser/test_browser_settings.png';
+import testBrowserCardImg from '../../../assets/test-browser/test_browser_card.png';
+
+
+A [Website Scenario](/website-scenario/overview) runs in one browser: **Chrome** or **Firefox**. The scenario is recorded, replayed, and monitored in that browser.
+
+## Choose the browser
+
+When you create a scenario, select the browser in **Visual settings** → **Test browser**. The default is **Chrome**.
+
+   <img src={testBrowserSettingsImg.src} alt="Test browser field in Visual settings" style="max-width: 300px;"/>
+
+## Change the browser
+
+The browser cannot be changed after the scenario is created. In **Edit scenario**, **Test browser** is read-only.
+
+To run the same flow in another browser, [duplicate the scenario](/website-scenario/duplicate-test#duplicating-to-another-browser) and select a different **Test browser**. The original scenario keeps its browser.
+
+## Where the browser is shown
+
+- In the workspace, on the scenario card (hover the logo to see the name) and in the table view.
+- In search results.
+- On the scenario **Overview**, in **Test browser**.
+- In the header of the [Codeless Recorder](/codeless-recorder/overview) and the [Session Player](/session-player/overview).
+
+<img src={testBrowserCardImg.src} alt="Browser logo on a scenario card" style="max-width: 300px;"/>
+

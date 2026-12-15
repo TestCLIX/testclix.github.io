@@ -110,6 +110,7 @@ export default defineConfig({
 						{ label: 'Extra Headers', link: '/website-scenario/extra-headers' },
 						{ label: 'Alarm and Notifications', link: '/website-scenario/alarm-notifications' },
 						{ label: 'Location', link: '/website-scenario/location' },
+						{ label: 'Test Browser', link: '/website-scenario/test-browser' },
 						{ label: 'Page Structure Flexibility', link: '/website-scenario/page-structure-flexibility' },
 						{ label: 'Performance Audit', link: '/website-scenario/performance-audit' },
 						{ label: 'Pixel Comparison', link: '/website-scenario/pixel-comparison' },

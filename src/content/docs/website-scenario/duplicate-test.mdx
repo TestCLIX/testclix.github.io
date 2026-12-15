@@ -4,6 +4,7 @@ title: Duplicate a Scenario
 
 import { Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
 import duplicateScenario from '../../../assets/duplicate/duplicate_scenario.png';
+import duplicateBrowserWarningImg from '../../../assets/duplicate/duplicate_scenario_browser_warning.png';
 
 ## Overview
 
@@ -13,7 +14,7 @@ Duplicating a scenario is useful when you want to:
 
 - Reuse a working flow for a similar page, environment, or region.
 - Create a **staging** copy of a **production** scenario (or the other way around).
-- Experiment with schedule, or location changes without touching the original.
+- Experiment with schedule, location, or browser changes without touching the original.
 - Use a known-good recording as the starting point for a new flow.
 
 ## What Gets Copied
@@ -46,6 +47,7 @@ Anything you leave untouched is inherited from the source scenario.
 | **Parent directory** | No        | Where the duplicate is placed. Defaults to the source's directory.       |
 | **Location**         | No        | Run the duplicate from a different [region](/website-scenario/location). |
 | **Schedule**         | No        | Turn scheduled monitoring on or off for the duplicate.                   |
+| **Test browser**     | No        | Chrome or Firefox. Defaults to the source's browser. See [Test Browser](/website-scenario/test-browser). |
 
 
 ## How to Duplicate a Scenario
@@ -60,13 +62,24 @@ Anything you leave untouched is inherited from the source scenario.
 
    > Default: *"Checkout (copy)"* (for a source scenario named *Checkout*)
 
-4. *(Optional)* Adjust **Parent directory**, **Location**, **Schedule**. 
+4. *(Optional)* Adjust **Parent directory**, **Location**, **Schedule**, or **Test browser**.
 
 5. Click **Duplicate**. TestCLIX creates the new scenario and opens it, ready to run.
    
    <img src={duplicateScenario.src} alt="Duplicate scenario configuration"/>
 
 </Steps>
+
+### Duplicating to another browser
+
+The duplicate is the only way to run a scenario in another browser - **Test browser** cannot be changed in **Edit scenario**. See [Test Browser](/website-scenario/test-browser).
+
+If the source scenario has a recording and you select a different **Test browser**, the dialog shows a warning: "The original scenario runs in &lt;browser&gt;, but the duplicate will run in &lt;browser&gt;." It then adds one of these, depending on [Full Screen Comparison](/website-scenario/pixel-comparison):
+
+- **Full Screen Comparison off**: pages can behave differently across browsers. Run the duplicate once to make sure all steps still work.
+- **Full Screen Comparison on**: the reference screenshots come from the original browser, so visual differences between browsers may cause false failures. Open the duplicate in the [Codeless Recorder](/codeless-recorder/overview) and use [Regenerate](/codeless-recorder/replay-and-regenerate#regenerate) to update them in the new browser.
+
+<img src={duplicateBrowserWarningImg.src} alt="Warning when duplicating a scenario to another browser" />
 
 ### Validation rules
 
@@ -138,6 +151,13 @@ No. The duplicate is fully independent. Changing or deleting it never affects th
 <summary>Will the duplicate include past results and Session Player recordings?</summary>
 
 No. A duplicate starts with a clean history and builds its own results from its first run.
+
+</details>
+
+<details>
+<summary>Can I change the browser of an existing scenario?</summary>
+
+No. Duplicate the scenario and select another **Test browser**. See [Duplicating to another browser](#duplicating-to-another-browser).
 
 </details>
 

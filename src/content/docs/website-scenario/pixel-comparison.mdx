@@ -41,6 +41,10 @@ However, single option changes (without modifying the recording steps) will not 
 The utility detects changes on the website and reports them back.
 If a change is detected, the test is marked as <Badge text="Error" variant="danger"/>.
 
+:::note
+Reference screenshots are captured in the scenario's [Test Browser](/website-scenario/test-browser). If you duplicate the scenario to another browser, regenerate them in the new browser to avoid false failures. See [Duplicating to another browser](/website-scenario/duplicate-test#duplicating-to-another-browser).
+:::
+
 However, some areas of a page might not be intended for monitoring.
 For example, a calendar widget, a news feed, rotating ad banners, or a live chat window may change dynamically between test runs.
 You might want to skip such zones and exclude them from the comparison.
