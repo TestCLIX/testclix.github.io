@@ -74,27 +74,6 @@ Select the step on the timeline to open [Event Preview](/codeless-recorder/event
 - **Expected size**: the size a run must match, or *Not checked* without a size check.
 - **Expected content (SHA-256)**: the fingerprint a run must match, or *Not checked* without a content check.
 
-## Downloading a received file
-
-You can save the file a step received to your computer, for example to inspect its content.
-
-1. Select the **File Received** step on the timeline.
-2. In the **Received file** section, choose **Download file**.
-
-The recorder first checks whether the current session still has the file and shows "Checking whether this session has the file…".
-
-If the session no longer has the file, for example after you edited the scenario, choose **Replay session to this step** or **Regenerate timeline** to receive it again. Then choose **Download file**. See [Replay and Regenerate](/codeless-recorder/replay-and-regenerate).
-
-   <img src={receivedFileMissingImg.src} alt="Received file section when the session does not have the file" />
-
-You cannot download files while the recorder is busy, for example during a replay or another transfer: "Files cannot be downloaded while the recorder is busy." One file downloads at a time.
-
-You can download files up to **100 MB**. A larger file still works in the scenario and its checks, but **Download file** fails with **File too large to fetch through the recorder**.
-
-A step without a file name cannot be downloaded: "The session did not report a file name for this step, so it cannot be downloaded."
-
-If the session does not answer, a **File not downloaded** dialog says "&lt;file&gt; could not be downloaded. The session did not respond. Try again."
-
 ## File checks
 
 File checks set what a run verifies about the file. The **File checks** section of the panel asks "What should match when this scenario runs?" Choose one:
@@ -128,6 +107,27 @@ If the session rejects the value, its message appears above **Save checks**. If 
 A step with a size or content check shows a check badge on its timeline card.
 
 If you leave the panel with unsaved changes, the recorder asks first and lists the file checks among the changes.
+
+## Downloading a received file
+
+You can save the file a step received to your computer, for example to inspect its content.
+
+1. Select the **File Received** step on the timeline.
+2. In the **Received file** section, choose **Download file**.
+
+The recorder first checks whether the current session still has the file and shows "Checking whether this session has the file…".
+
+If the session no longer has the file, for example after you edited the scenario, choose **Replay session to this step** or **Regenerate timeline** to receive it again. Then choose **Download file**. See [Replay and Regenerate](/codeless-recorder/replay-and-regenerate).
+
+   <img src={receivedFileMissingImg.src} alt="Received file section when the session does not have the file" />
+
+You cannot download files while the recorder is busy, for example during a replay or another transfer: "Files cannot be downloaded while the recorder is busy." One file downloads at a time.
+
+You can download files up to **100 MB**. A larger file still works in the scenario and its checks, but **Download file** fails with **File too large to fetch through the recorder**.
+
+A step without a file name cannot be downloaded: "The session did not report a file name for this step, so it cannot be downloaded."
+
+If the session does not answer, a **File not downloaded** dialog says "&lt;file&gt; could not be downloaded. The session did not respond. Try again."
 
 ## Received files in the Session Player
 
