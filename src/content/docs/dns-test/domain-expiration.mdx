@@ -51,11 +51,7 @@ When the domain is not registered, the run fails with the message *"Domain '&lt;
 
 ### WHOIS Caching
 
-WHOIS results are cached for **6 hours**. A WHOIS-only test scheduled more often than every 6 hours gives no extra benefit. The dialog shows this as a hint.
-
-:::tip
-For a WHOIS-only test, choose **Every 6h** or **Every 24h**.
-:::
+WHOIS results are cached for **6 hours**, so the expiration date is refreshed at most every 6 hours, however often the test runs. When a test checks only the expiration date (no DNS records) and runs more often than every 6 hours, the dialog shows a hint about this.
 
 ## Configuration
 
